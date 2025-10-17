@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafeteria Aconchego - Sistema</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* Cores Base: */
+        /* Marrom Escuro (Café): #4A3326 */
+        /* Marrom Médio (Aconchego): #6F4E37 */
+        /* Bege Claro (Fundo): #f8f7f5 */
+        /* Dourado Suave (Destaque): #CBB26A */
+
+        /* ESTILOS GERAIS */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f7f5;
+            color: #333;
+        }
+        header {
+            background-color: #4A3326; 
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #main-title {
+            font-size: 2.5em;
+            margin: 0;
+            font-weight: 300;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        h2 {
+            color: #6F4E37; 
+            text-align: center;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+        
+        /* BOTÕES DE ACESSO (TELA INICIAL) */
+        .access-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+        .access-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 250px;
+            padding: 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .access-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+        .access-button i {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+        }
+        .access-button.client {
+            background-color: #6F4E37; /* Marrom Aconchegante */
+        }
+        .access-button.client i {
+            color: #f8f7f5;
+        }
+        .access-button.employee {
+            background-color: #4A3326; /* Marrom Café Escuro */
+        }
+        .access-button.employee i {
+            color: #CBB26A; /* Dourado Suave */
+        }
+
+        /* ---------------------------------------------------- */
+        /* ESTILOS DO MENU DE CLIENTE E FUNCIONÁRIO (Cards) */
+        /* ---------------------------------------------------- */
+        .client-menu, #func-menu {
+            text-align: center;
+        }
+        .menu-options {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .option-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 200px;
+            height: 180px;
+            padding: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .option-card i {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        /* Estilos específicos para o MENU DO CLIENTE */
+        .client-option-button {
+            background-color: #CBB26A;
+            color: #4A3326;
+        }
+        .client-option-button i {
+            color: #4A3326;
+        }
+        .client-option-button:hover {
+            background-color: #d8c280;
+            transform: scale(1.05);
+        }
+
+        /* Estilos específicos para o MENU DO FUNCIONÁRIO (Mais escuro/sóbrio) */
+        .func-option-button {
+            background-color: #6F4E37;
+            color: white;
+        }
+        .func-option-button i {
+            color: #CBB26A;
+        }
+        .func-option-button:hover {
+            background-color: #7f5e49;
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ---------------------------------------------------- */
+        /* ESTILOS DE AGENDAMENTO (Mantidos) */
+        /* ---------------------------------------------------- */
+        .agendamento-form {
+            text-align: left; 
+            max-width: 800px; 
+            margin: 0 auto;
+        }
+        .agendamento-info {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        .selector-label {
+            width: 100%;
+            text-align: left;
+            font-weight: 600;
+            color: #4A3326;
+            margin-bottom: 10px;
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .selector-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+        .day-group button {
+            flex: 0 0 calc(14.28% - 5px); 
+            padding: 10px 5px;
+        }
+        .month-group button {
+            flex: 0 0 calc(25% - 5px); 
+            padding: 15px 5px;
+            font-size: 0.9em;
+        }
+        .time-group button {
+            flex: 0 0 calc(16.66% - 5px); 
+            padding: 12px 5px;
+            font-size: 0.9em;
+        }
+        .selector-group button {
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            color: #4A3326;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .selector-group button:hover:not(:disabled) {
+            background-color: #eee;
+        }
+        .selector-group button.selected {
+            background-color: #6F4E37; /* Marrom Aconchegante */
+            color: white;
+            border-color: #6F4E37;
+        }
+        .selector-group button:disabled {
+            background-color: #f1f1f1;
+            color: #999;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        
+        /* Outros inputs/botões */
+        .agendamento-form input, .agendamento-form select, .pedidos-form input[type="text"], .pedidos-form input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .agendamento-button, .finish-button {
+            background-color: #CBB26A;
+            color: #4A3326;
+            padding: 12px 15px;
+            margin-top: 15px;
+            width: 100%;
+            font-size: 1.1em;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .agendamento-button:hover, .finish-button:hover {
+            background-color: #d8c280;
+            transform: translateY(-2px);
+        }
+
+        /* ---------------------------------------------------- */
+        /* ESTILOS DE PEDIDOS/CARDÁPIO */
+        /* ---------------------------------------------------- */
+        .pedidos-form {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+        .section-title {
+            background-color: #6F4E37;
+            color: white;
+            padding: 8px 15px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        .item-row:last-child {
+            border-bottom: none;
+        }
+        .item-row label {
+            flex-grow: 1;
+            font-weight: 500;
+        }
+        .item-row input[type="number"] {
+            width: 70px;
+            padding: 5px;
+            text-align: center;
+            margin-left: 15px;
+            margin-bottom: 0; 
+        }
+        .item-price {
+             font-weight: bold;
+             color: #4A3326;
+             width: 80px;
+             text-align: right;
+        }
+        .back-link {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .back-link a {
+            color: #6F4E37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .back-link a:hover {
+            color: #4A3326;
+        }
+
+        /* Cardápio Visual */
+        .cardapio-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        .cardapio-item:last-child {
+            border-bottom: none;
+        }
+        .cardapio-name {
+            font-weight: bold;
+            color: #4A3326;
+        }
+        .cardapio-desc {
+            font-size: 0.9em;
+            color: #666;
+        }
+        .cardapio-price {
+            font-weight: bold;
+            color: #6F4E37;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 id="main-title">Cafeteria Aconchego</h1>
+    </header>
+
+    <div class="container" id="home-screen">
+        <h2>Seja Bem-vindo(a)!</h2>
+        
+        <div class="access-buttons">
+            <a href="#" class="access-button client" onclick="showClientMenu()">
+                <i class="fas fa-heart"></i>
+                Acesso para Clientes
+            </a>
+            <a href="#" class="access-button employee" onclick="showAuthScreen()">
+                <i class="fas fa-user-lock"></i>
+                Acesso para Funcionários
+            </a>
+        </div>
+    </div>
+
+    <div class="container" id="auth-screen" style="display: none;">
+        <h2>Área Restrita do Funcionário</h2>
+        <div class="auth-form" id="login-form">
+            <h2><i class="fas fa-lock"></i> Login</h2>
+            <form id="form-login">
+                <label for="user_login">Usuário:</label>
+                <input type="text" id="user_login" required>
+                <label for="pass_login">Senha:</label>
+                <input type="password" id="pass_login" required>
+                <button type="submit" class="agendamento-button">Entrar no Sistema</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Não tem conta? <a href="#" onclick="showCadastro()">Cadastre-se aqui</a>.
+            </p>
+            <p class="back-link"><a href="#" onclick="showHome()"><i class="fas fa-arrow-left"></i> Voltar ao Início</a></p>
+        </div>
+        <div class="auth-form" id="cadastro-form" style="display: none;">
+            <h2><i class="fas fa-user-plus"></i> Cadastro</h2>
+            <form id="form-cadastro">
+                <label for="user_cad">Novo Usuário:</label>
+                <input type="text" id="user_cad" required>
+                <label for="pass_cad">Nova Senha:</label>
+                <input type="password" id="pass_cad" required>
+                <button type="submit" class="agendamento-button">Finalizar Cadastro</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px;">
+                Já tem conta? <a href="#" onclick="showLogin()">Fazer Login</a>.
+            </p>
+            <p class="back-link"><a href="#" onclick="showHome()"><i class="fas fa-arrow-left"></i> Voltar ao Início</a></p>
+        </div>
+    </div>
+
+    <div class="container" id="client-menu" style="display: none;">
+        <h2>O que você gostaria de fazer hoje?</h2>
+        
+        <div class="menu-options">
+            <a href="#" class="option-card client-option-button" onclick="showClientCardapio()">
+                <i class="fas fa-book-open"></i>
+                Ver Cardápio
+            </a>
+            <a href="#" class="option-card client-option-button" onclick="showClientOrder()">
+                <i class="fas fa-shopping-basket"></i>
+                Fazer Pedido
+            </a>
+            <a href="#" class="option-card client-option-button" onclick="showClientAgendamento()">
+                <i class="fas fa-calendar-alt"></i>
+                Agendar Reserva
+            </a>
+        </div>
+        
+        <p class="back-link"><a href="#" onclick="showHome()"><i class="fas fa-arrow-left"></i> Voltar ao Início</a></p>
+    </div>
+
+    <div class="container" id="func-menu" style="display: none;">
+        <h2>Menu de Funções Internas</h2>
+        
+        <div class="menu-options">
+            <a href="#" class="option-card func-option-button" onclick="showPedidos('employee')">
+                <i class="fas fa-clipboard-list"></i>
+                Anotar Pedidos
+            </a>
+            <a href="#" class="option-card func-option-button" onclick="showAgendamento()">
+                <i class="fas fa-calendar-check"></i>
+                Gerenciar Agendamentos
+            </a>
+            <a href="#" class="option-card func-option-button" onclick="showCardapio('employee')">
+                <i class="fas fa-search"></i>
+                Cardápio (Consulta)
+            </a>
+        </div>
+        
+        <p class="back-link"><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Sair do Sistema</a></p>
+    </div>
+
+    <div class="container" id="employee-pedidos-area" style="display: none;">
+        <h2 id="pedidos-title"><i class="fas fa-cash-register"></i> Anotar Pedido (Funcionário)</h2>
+        
+        <form class="pedidos-form" id="form-pedido-employee" onsubmit="return false;">
+            <label for="mesa" style="font-weight: 600;">Comanda/Mesa:</label>
+            <input type="number" id="mesa" placeholder="Ex: 5 (se for no local)">
+
+            <div id="employee-order-items"></div>
+            
+            <button type="button" class="finish-button" onclick="finalizarPedido('employee')"><i class="fas fa-check-circle"></i> Finalizar Pedido</button>
+        </form>
+        
+        <p class="back-link"><a href="#" onclick="showFuncMenu()"><i class="fas fa-arrow-left"></i> Voltar</a></p>
+    </div>
+
+    <div class="container" id="client-order-area" style="display: none;">
+        <h2><i class="fas fa-shopping-basket"></i> Fazer Pedido Online</h2>
+        
+        <form class="pedidos-form" id="form-pedido-client" onsubmit="return false;">
+            <label for="nome_pedido_cliente" style="font-weight: 600;">Seu Nome:</label>
+            <input type="text" id="nome_pedido_cliente" required placeholder="Para identificação">
+            
+            <label for="retirada" style="font-weight: 600;">Opção de Retirada:</label>
+            <select id="retirada" required>
+                <option value="" disabled selected>Selecione</option>
+                <option value="local">Retirar no Balcão</option>
+                <option value="mesa">Consumir na Mesa (informar nº da mesa)</option>
+            </select>
+            
+            <div id="client-order-items"></div>
+            
+            <button type="button" class="finish-button" onclick="finalizarPedido('client')"><i class="fas fa-check-circle"></i> Confirmar Pedido e Valor (Simulado)</button>
+        </form>
+        
+        <p class="back-link"><a href="#" onclick="showClientMenu()"><i class="fas fa-arrow-left"></i> Voltar</a></p>
+    </div>
+
+
+    <div class="container" id="agendamento-area" style="display: none;">
+        <h2 id="agendamento-title"><i class="fas fa-clipboard-check"></i> Gerenciar Agendamentos</h2>
+        
+        <div class="agendamento-form">
+            <h3 style="margin-top: 0; color: #6F4E37;">Novo Agendamento/Reserva</h3>
+            
+            <div class="agendamento-info">
+                **Disponibilidade para Agendamentos (Simulado):**
+                <ul>
+                    <li>**Segunda a Sexta:** 8:00h às 11:00h e 14:00h às 17:00h</li>
+                    <li>**Sábado:** 9:00h às 15:00h</li>
+                    <li>**Domingo:** Fechado para Reservas.</li>
+                </ul>
+                <p style="font-style: italic;">Obs: A seleção de horário é de 6:00h a 20:00h, mas a reserva só será validada nos horários e dias da semana acima.</p>
+            </div>
+            
+            <form id="form-agendamento" onsubmit="return false;">
+                <label for="nome_cliente">Nome do Cliente:</label>
+                <input type="text" id="nome_cliente" required>
+                
+                <div class="selector-label">1. Escolha o Mês:</div>
+                <div class="selector-group month-group" id="month-selector">
+                    </div>
+                <input type="hidden" id="mes_reserva_hidden" required> 
+
+                <div class="selector-label">2. Escolha o Dia:</div>
+                <div class="selector-group day-group" id="day-selector">
+                    <button disabled>Selecione um mês</button>
+                </div>
+                <input type="hidden" id="dia_reserva_hidden" required>
+
+                <div class="selector-label">3. Escolha a Hora:</div>
+                <div class="selector-group time-group" id="time-selector">
+                    </div>
+                <input type="hidden" id="hora_reserva_hidden" required> 
+                
+                <label for="num_pessoas">4. Pessoas:</label>
+                <select id="num_pessoas" required>
+                    <option value="" disabled selected>Selecione</option>
+                    <option value="1">1 Pessoa</option>
+                    <option value="2">2 Pessoas</option>
+                    <option value="3">3 Pessoas</option>
+                    <option value="4">4 Pessoas</option>
+                    <option value="5+">Mais de 4 Pessoas</option>
+                </select>
+
+                <button type="button" class="agendamento-button" onclick="salvarAgendamento()"><i class="fas fa-bell"></i> Agendar Reserva (Simulado)</button>
+            </form>
+        </div>
+
+        <p class="back-link" id="agendamento-back-button"><a href="#" onclick="showFuncMenu()"><i class="fas fa-arrow-left"></i> Voltar</a></p>
+    </div>
+    
+    <div class="container" id="cardapio-exibicao" style="display: none;">
+        <h2 id="cardapio-title"><i class="fas fa-utensils"></i> Cardápio de Consulta</h2>
+        
+        <div id="cardapio-content">
+             </div>
+
+        <p class="back-link" id="cardapio-back-button"><a href="#" onclick="showFuncMenu()"><i class="fas fa-arrow-left"></i> Voltar</a></p>
+    </div>
+
+
+    <script>
+        // Elementos principais
+        const homeScreen = document.getElementById('home-screen');
+        const authScreen = document.getElementById('auth-screen');
+        const clientMenu = document.getElementById('client-menu');
+        const funcMenu = document.getElementById('func-menu');
+        const employeePedidosArea = document.getElementById('employee-pedidos-area');
+        const clientOrderArea = document.getElementById('client-order-area');
+        const agendamentoArea = document.getElementById('agendamento-area'); 
+        const agendamentoTitle = document.getElementById('agendamento-title');
+        const agendamentoBackButton = document.getElementById('agendamento-back-button');
+        const cardapioExibicao = document.getElementById('cardapio-exibicao');
+        const cardapioContent = document.getElementById('cardapio-content');
+        
+        // Elementos de agendamento
+        const monthSelector = document.getElementById('month-selector');
+        const daySelector = document.getElementById('day-selector');
+        const timeSelector = document.getElementById('time-selector');
+        const mesReservaHidden = document.getElementById('mes_reserva_hidden');
+        const diaReservaHidden = document.getElementById('dia_reserva_hidden');
+        const horaReservaHidden = document.getElementById('hora_reserva_hidden'); 
+        
+        // Estado da seleção de data
+        let currentProfile = 'home';
+        let currentYear = new Date().getFullYear();
+        let selectedMonthIndex = null; // 0-11
+        let selectedDay = null;
+
+        const monthNames = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+
+
+        // ----------------------------------------------------
+        // DADOS DO CARDÁPIO (Único para Pedido e Exibição)
+        // ----------------------------------------------------
+        const CARDAPIO = {
+            "Cafés Especiais": [
+                { nome: "Expresso Simples", preco: 6.50, desc: "Puro e intenso." },
+                { nome: "Latte Aconchego", preco: 12.00, desc: "Café, leite vaporizado e toque de canela." },
+                { nome: "Cappuccino Italiano", preco: 14.00, desc: "Café, leite e espuma de leite." }
+            ],
+            "Doces e Bolos": [
+                { nome: "Bolo de Cenoura com Brigadeiro", preco: 14.00, desc: "Fatia generosa e úmida." },
+                { nome: "Torta de Maçã Clássica", preco: 15.50, desc: "Servida quente com sorvete de baunilha." },
+                { nome: "Muffin de Chocolate", preco: 9.00, desc: "Com pedaços de chocolate meio amargo." }
+            ],
+            "Salgados": [
+                { nome: "Pão de Queijo Recheado", preco: 10.00, desc: "Com queijo minas e peito de peru." },
+                { nome: "Coxinha de Frango com Catupiry", preco: 8.00, desc: "Clássica e crocante." }
+            ]
+        };
+
+
+        // ----------------------------------------------------
+        // FUNÇÕES DE EXIBIÇÃO DE TELAS
+        // ----------------------------------------------------
+
+        function hideAllScreens() {
+            homeScreen.style.display = 'none';
+            authScreen.style.display = 'none';
+            clientMenu.style.display = 'none';
+            funcMenu.style.display = 'none';
+            employeePedidosArea.style.display = 'none';
+            clientOrderArea.style.display = 'none';
+            agendamentoArea.style.display = 'none';
+            cardapioExibicao.style.display = 'none';
+        }
+        
+        function showHome() {
+            hideAllScreens();
+            homeScreen.style.display = 'block';
+            document.getElementById('main-title').textContent = 'Cafeteria Aconchego';
+            currentProfile = 'home';
+        }
+        
+        function showAuthScreen() {
+            hideAllScreens();
+            authScreen.style.display = 'block';
+            showLogin(); 
+            currentProfile = 'employee-login';
+        }
+
+        function showClientMenu() {
+            hideAllScreens();
+            clientMenu.style.display = 'block';
+            document.getElementById('main-title').textContent = 'Cafeteria Aconchego - Cliente';
+            currentProfile = 'client';
+        }
+        
+        function performLogin() {
+            hideAllScreens();
+            funcMenu.style.display = 'block';
+            document.getElementById('main-title').textContent = 'Cafeteria Aconchego - Sistema Interno';
+            currentProfile = 'employee';
+        }
+        
+        function showLogin() {
+            document.getElementById('login-form').style.display = 'block';
+            document.getElementById('cadastro-form').style.display = 'none';
+        }
+        function showCadastro() {
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('cadastro-form').style.display = 'block';
+        }
+        function logout() {
+            alert("Você saiu do sistema.");
+            showHome();
+        }
+        function showFuncMenu() {
+            hideAllScreens();
+            funcMenu.style.display = 'block';
+            document.getElementById('main-title').textContent = 'Cafeteria Aconchego - Sistema Interno';
+        }
+        
+        // ----------------------------------------------------
+        // FUNÇÕES DE AGENDAMENTO (Mantidas do código anterior)
+        // ----------------------------------------------------
+        function renderMonthSelectors() {
+            monthSelector.innerHTML = '';
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            monthNames.forEach((name, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = name;
+                btn.setAttribute('data-month-index', index);
+                if (index < currentMonth && currentYear === now.getFullYear()) {
+                    btn.disabled = true;
+                } else {
+                    btn.onclick = () => selectMonth(btn);
+                }
+                monthSelector.appendChild(btn);
+            });
+
+            if (selectedMonthIndex === null || selectedMonthIndex < currentMonth) {
+                 selectedMonthIndex = currentMonth;
+            }
+            const selectedBtn = monthSelector.querySelector(`[data-month-index="${selectedMonthIndex}"]`);
+            if (selectedBtn && !selectedBtn.disabled) {
+                selectedBtn.classList.add('selected');
+                mesReservaHidden.value = selectedMonthIndex;
+                renderDaySelectors(); 
+            } else {
+                selectedMonthIndex = null;
+                mesReservaHidden.value = '';
+                daySelector.innerHTML = '<button disabled>Selecione um mês</button>';
+            }
+        }
+        function selectMonth(button, shouldRenderDays = true) {
+            monthSelector.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+            selectedMonthIndex = parseInt(button.getAttribute('data-month-index'));
+            mesReservaHidden.value = selectedMonthIndex; 
+            selectedDay = null; 
+            diaReservaHidden.value = '';
+            horaReservaHidden.value = '';
+            if (shouldRenderDays) renderDaySelectors();
+            renderTimeSelectors();
+        }
+        function renderDaySelectors() {
+            daySelector.innerHTML = '';
+            if (selectedMonthIndex === null) {
+                 daySelector.innerHTML = '<button disabled>Selecione um mês primeiro</button>';
+                 return;
+            }
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const today = now.getDate();
+            const daysInMonth = new Date(currentYear, selectedMonthIndex + 1, 0).getDate();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const btnDay = document.createElement('button');
+                btnDay.textContent = day;
+                btnDay.setAttribute('data-day', day);
+                const isPastDay = selectedMonthIndex === currentMonth && day < today;
+                if (isPastDay) {
+                    btnDay.disabled = true;
+                } else {
+                    btnDay.onclick = () => selectDay(btnDay);
+                }
+                if (selectedDay === day) {
+                    btnDay.classList.add('selected');
+                    diaReservaHidden.value = selectedDay;
+                }
+                daySelector.appendChild(btnDay);
+            }
+            if (selectedDay > daysInMonth) {
+                selectedDay = null;
+                diaReservaHidden.value = '';
+            }
+        }
+        function selectDay(button) {
+            daySelector.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+            selectedDay = parseInt(button.getAttribute('data-day'));
+            diaReservaHidden.value = selectedDay;
+            horaReservaHidden.value = '';
+            renderTimeSelectors(); 
+        }
+        function renderTimeSelectors() {
+            timeSelector.innerHTML = '';
+            let selectedTime = horaReservaHidden.value;
+            for (let h = 6; h <= 20; h++) {
+                for (let m = 0; m < 60; m += 30) {
+                    if (h === 20 && m > 0) break; 
+                    const hourStr = h.toString().padStart(2, '0');
+                    const minuteStr = m.toString().padStart(2, '0');
+                    const timeValue = `${hourStr}:${minuteStr}`;
+                    const btnTime = document.createElement('button');
+                    btnTime.textContent = `${timeValue}h`;
+                    btnTime.setAttribute('data-time', timeValue);
+                    btnTime.onclick = () => selectTime(btnTime);
+                    if (timeValue === selectedTime) {
+                        btnTime.classList.add('selected');
+                    }
+                    timeSelector.appendChild(btnTime);
+                }
+            }
+        }
+        function selectTime(button) {
+            timeSelector.querySelectorAll('button').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+            horaReservaHidden.value = button.getAttribute('data-time');
+        }
+        function setupAgendamentoScreen() {
+            document.getElementById('form-agendamento').reset();
+            selectedDay = null;
+            horaReservaHidden.value = '';
+            diaReservaHidden.value = '';
+            renderMonthSelectors(); 
+            renderTimeSelectors(); 
+        }
+        function showClientAgendamento() {
+            hideAllScreens();
+            agendamentoArea.style.display = 'block';
+            agendamentoTitle.innerHTML = '<i class="fas fa-calendar-alt"></i> Agendar Mesa';
+            agendamentoBackButton.innerHTML = '<a href="#" onclick="showClientMenu()"><i class="fas fa-arrow-left"></i> Voltar ao Menu Cliente</a>';
+            setupAgendamentoScreen();
+        }
+        function showAgendamento() {
+            hideAllScreens();
+            agendamentoArea.style.display = 'block';
+            agendamentoTitle.innerHTML = '<i class="fas fa-clipboard-check"></i> Gerenciar Agendamentos (Funcionário)';
+            agendamentoBackButton.innerHTML = '<a href="#" onclick="showFuncMenu()"><i class="fas fa-arrow-left"></i> Voltar ao Menu Principal</a>';
+            setupAgendamentoScreen();
+        }
+        function salvarAgendamento() {
+            const nome = document.getElementById('nome_cliente').value;
+            const mesIndex = mesReservaHidden.value; 
+            const dia = diaReservaHidden.value;
+            const horaStr = horaReservaHidden.value; 
+            const pessoas = document.getElementById('num_pessoas').value;
+
+            if (!nome || mesIndex === '' || dia === '' || !horaStr || pessoas === '') {
+                alert("Por favor, preencha o Nome e selecione Mês, Dia, Hora e o número de Pessoas.");
+                return;
+            }
+
+            const diaInt = parseInt(dia);
+            const mesInt = parseInt(mesIndex);
+            const dataReserva = new Date(currentYear, mesInt, diaInt);
+            const dataStr = `${dia.toString().padStart(2, '0')}/${(mesInt + 1).toString().padStart(2, '0')}/${currentYear}`;
+
+            const diaSemana = dataReserva.getDay(); 
+            const [hora, horaMin] = horaStr.split(':').map(Number);
+            const totalMinutes = hora * 60 + horaMin; 
+            let erro = null;
+
+            if (diaSemana === 0) {
+                erro = `A data ${dataStr} (Domingo) está fechada para reservas.`;
+            } else if (diaSemana >= 1 && diaSemana <= 5) { 
+                const isMorningOpen = totalMinutes >= 480 && totalMinutes < 660;
+                const isAfternoonOpen = totalMinutes >= 840 && totalMinutes < 1020;
+                if (!(isMorningOpen || isAfternoonOpen)) {
+                    erro = `O horário ${horaStr} não está dentro do período de agendamento de Segunda a Sexta (8:00h-11:00h ou 14:00h-17:00h).`;
+                }
+            } else if (diaSemana === 6) { 
+                const isSaturdayOpen = totalMinutes >= 540 && totalMinutes < 900;
+                if (!isSaturdayOpen) {
+                     erro = `O horário ${horaStr} não está dentro do período de agendamento de Sábado (9:00h-15:00h).`;
+                }
+            }
+            
+            if (erro) {
+                alert("ERRO DE AGENDAMENTO: " + erro);
+                return;
+            }
+
+            alert(`AGENDAMENTO REGISTRADO (Simulado):\n\nCliente: ${nome}\nData: ${dataStr}\nHora: ${horaStr}\nPessoas: ${pessoas}\n\nA reserva foi salva com sucesso!`);
+            
+            document.getElementById('form-agendamento').reset();
+            setupAgendamentoScreen(); 
+
+            if (currentProfile === 'client') {
+                showClientMenu();
+            } else if (currentProfile === 'employee') {
+                showFuncMenu();
+            }
+        }
+
+        // ----------------------------------------------------
+        // FUNÇÕES DE PEDIDO E CARDÁPIO
+        // ----------------------------------------------------
+        
+        // Função que gera a lista de itens para Pedido (com input de quantidade)
+        function renderOrderItems(targetElementId, isClient = false) {
+            const container = document.getElementById(targetElementId);
+            container.innerHTML = '';
+            
+            for (const categoria in CARDAPIO) {
+                // Título da Categoria
+                const title = document.createElement('div');
+                title.className = 'section-title';
+                title.innerHTML = `${categoria} <i class="fas fa-coffee"></i>`; // Ícone genérico
+                container.appendChild(title);
+
+                CARDAPIO[categoria].forEach((item, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'item-row';
+                    
+                    row.innerHTML = `
+                        <label>${item.nome} (${item.desc})</label>
+                        <span class="item-price">R$ ${item.preco.toFixed(2).replace('.', ',')}</span>
+                        <input type="number" min="0" value="0" name="pedido" 
+                                data-price="${item.preco}" 
+                                data-name="${item.nome}"
+                                id="${targetElementId}-item-${categoria.replace(/\s/g, '')}-${index}">
+                    `;
+                    container.appendChild(row);
+                });
+            }
+        }
+        
+        // Função que gera o cardápio (apenas visual)
+        function renderCardapioContent() {
+            cardapioContent.innerHTML = '';
+            for (const categoria in CARDAPIO) {
+                const title = document.createElement('h3');
+                title.style.color = '#4A3326';
+                title.textContent = categoria;
+                cardapioContent.appendChild(title);
+
+                CARDAPIO[categoria].forEach(item => {
+                    const div = document.createElement('div');
+                    div.className = 'cardapio-item';
+                    div.innerHTML = `
+                        <div>
+                            <div class="cardapio-name">${item.nome}</div>
+                            <div class="cardapio-desc">${item.desc}</div>
+                        </div>
+                        <div class="cardapio-price">R$ ${item.preco.toFixed(2).replace('.', ',')}</div>
+                    `;
+                    cardapioContent.appendChild(div);
+                });
+            }
+        }
+        
+        function showClientCardapio() {
+            hideAllScreens();
+            cardapioExibicao.style.display = 'block';
+            document.getElementById('cardapio-title').innerHTML = '<i class="fas fa-book-open"></i> Nosso Cardápio';
+            document.getElementById('cardapio-back-button').innerHTML = '<a href="#" onclick="showClientMenu()"><i class="fas fa-arrow-left"></i> Voltar ao Menu Cliente</a>';
+            renderCardapioContent();
+        }
+
+        function showCardapio(profile) {
+            hideAllScreens();
+            cardapioExibicao.style.display = 'block';
+            document.getElementById('cardapio-title').innerHTML = '<i class="fas fa-search"></i> Cardápio (Consulta para Funcionário)';
+            document.getElementById('cardapio-back-button').innerHTML = '<a href="#" onclick="showFuncMenu()"><i class="fas fa-arrow-left"></i> Voltar ao Menu Principal</a>';
+            renderCardapioContent();
+        }
+
+        function showClientOrder() {
+            hideAllScreens();
+            clientOrderArea.style.display = 'block';
+            // Zera o formulário
+            document.getElementById('form-pedido-client').reset();
+            // Gera os itens de pedido para o cliente
+            renderOrderItems('client-order-items', true); 
+        }
+
+        function showPedidos(profile) {
+            hideAllScreens();
+            employeePedidosArea.style.display = 'block';
+            // Zera o formulário
+            document.getElementById('form-pedido-employee').reset();
+            // Gera os itens de pedido para o funcionário
+            renderOrderItems('employee-order-items', false); 
+        }
+
+        function finalizarPedido(profile) {
+            let formId, nameInputId, tableInputId, itemsContainerId, backFunction;
+            let nomeCliente = 'N/A';
+            let retirada = 'N/A';
+            let comanda = '';
+
+            if (profile === 'employee') {
+                formId = 'form-pedido-employee';
+                tableInputId = 'mesa';
+                itemsContainerId = 'employee-order-items';
+                backFunction = showFuncMenu;
+                comanda = document.getElementById(tableInputId).value;
+            } else if (profile === 'client') {
+                formId = 'form-pedido-client';
+                nameInputId = 'nome_pedido_cliente';
+                tableInputId = 'retirada'; // Para o cliente, é o tipo de retirada
+                itemsContainerId = 'client-order-items';
+                backFunction = showClientMenu;
+                
+                nomeCliente = document.getElementById(nameInputId).value;
+                retirada = document.getElementById(tableInputId).value;
+
+                if (!nomeCliente || retirada === '') {
+                    alert("Por favor, preencha seu nome e selecione a opção de retirada.");
+                    return;
+                }
+            }
+            
+            const itensInputs = document.querySelectorAll(`#${itemsContainerId} input[type="number"]`);
+            let pedidoFeito = false;
+            let resumo = '';
+            let total = 0;
+
+            itensInputs.forEach(input => {
+                const quantidade = parseInt(input.value);
+                const nomeItem = input.getAttribute('data-name');
+                const preco = parseFloat(input.getAttribute('data-price'));
+                
+                if (quantidade > 0) {
+                    const subtotal = quantidade * preco;
+                    resumo += `${quantidade}x ${nomeItem} (R$ ${subtotal.toFixed(2).replace('.', ',')})\n`;
+                    total += subtotal;
+                    pedidoFeito = true;
+                }
+            });
+
+            if (pedidoFeito) {
+                let header = `\n--- PEDIDO REGISTRADO (Simulado) ---\n\n`;
+                
+                if (profile === 'employee') {
+                    header += `Mesa/Comanda: ${comanda || '(Balcão)'}\n`;
+                } else if (profile === 'client') {
+                    header += `Cliente: ${nomeCliente}\n`;
+                    header += `Opção: ${retirada === 'local' ? 'Retirar no Balcão' : 'Consumir na Mesa'}\n`;
+                }
+
+                resumo = header + resumo + `\n--------------------------------------\nTOTAL: R$ ${total.toFixed(2).replace('.', ',')}`;
+                
+                alert(`PEDIDO ENVIADO:\n${resumo}\n\nO pedido foi registrado com sucesso!`);
+                
+                // Limpa e volta
+                document.getElementById(formId).reset();
+                backFunction();
+            } else {
+                alert("Nenhum item foi selecionado para o pedido.");
+            }
+        }
+
+
+        // ----------------------------------------------------
+        // LISTENERS E INICIALIZAÇÃO
+        // ----------------------------------------------------
+        
+        document.getElementById('form-login').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            performLogin(); 
+        });
+
+        document.getElementById('form-cadastro').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+            alert("Cadastro realizado com sucesso! Entrando no sistema...");
+            performLogin(); 
+        });
+
+        // Inicialização: Garante que a tela Home seja carregada primeiro.
+        showHome();
+        
+    </script>
+
+</body>
+</html>
